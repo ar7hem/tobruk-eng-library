@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المكتبة الإلكترونية لكلية الهندسة - جامعة طبرق</title>
+  <meta name="description" content="المنصة السحابية للمراجع والشيتات والكتب الهندسية والامتحانات السابقة لطلبة كلية الهندسة - جامعة طبرق." />
+  <meta name="author" content="م. عبدالرحمن سالم عمران" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0D254C', dark: '#081833', light: '#183C75', soft: '#EEF3FA' },
+            gold: { DEFAULT: '#C88A2E', light: '#E2A94B', dark: '#9E691B', soft: '#FDF7EC' }
+          },
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { --paper: #f7f6f1; --ink: #0d254c; --line: #e4e3db; --accent: #efbf70; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Cairo', 'Tajawal', sans-serif; }
+    .site-shell { width: min(100% - 2rem, 73rem); margin-inline: auto; }
+    .masthead { background: #0a1d3a; border-bottom: 1px solid #ffffff1f; }
+    .masthead-code { color: #c0cde0; letter-spacing: .13em; }
+    .library-hero {
+      background-color: #0c2345;
+      background-image: radial-gradient(ellipse at 15% 60%, #244169 0, transparent 65%), linear-gradient(90deg, #d6e4ff0a 1px, transparent 1px), linear-gradient(#d6e4ff0a 1px, transparent 1px);
+      background-size: auto, 28px 28px, 28px 28px;
+      border-bottom: 3px solid #c88a2e;
+    }
+    .hero-inner { padding-block: clamp(1.8rem, 5vw, 3.5rem); }
+    .hero-kicker { display: flex; align-items: center; gap: .65rem; color: var(--accent); }
+    .hero-kicker::before { content: ''; inline-size: 1.6rem; block-size: 1px; background: currentColor; }
+    .hero-title { font-size: clamp(1.95rem, 4.5vw, 3.7rem); font-weight: 900; line-height: 1.17; }
+    .hero-title span { color: var(--accent); }
+    .hero-search { color: var(--ink); background: #fffefa; border-radius: .75rem; box-shadow: 0 7px 22px #07162f38; }
+    .hero-search:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .hero-search input { width: 100%; background: transparent; min-height: 3.25rem; padding-inline: 2.85rem; outline: none; }
+    .hero-search input::-webkit-search-cancel-button { appearance: none; }
+    .search-icon { position: absolute; inset-inline-start: .9rem; color: #526986; pointer-events: none; }
+    .search-clear { position: absolute; inset-inline-end: .25rem; padding: .65rem; border-radius: .6rem; color: #526986; }
+    .search-clear:hover { background: #eef2f7; }
+    .hero-figure { display: none; }
+    .catalog { display: grid; gap: 1.5rem; padding-block: 1.75rem 3.5rem; }
+    .catalog > * { min-width: 0; }
+    .department-panel { background: #fbfaf6; border: 1px solid var(--line); border-radius: 1rem; padding: .75rem; }
+    .department-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+    .dept-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: .2rem;
+      min-width: 0; min-height: 2.75rem; padding: .35rem .4rem; border: 1px solid var(--line);
+      border-radius: .55rem; background: #fff; color: #34445b; text-align: start;
+      font-size: clamp(.64rem, 2.8vw, .85rem); font-weight: 800; transition: background .16s, border-color .16s;
+    }
+    .dept-btn:hover { border-color: #ad8a56; background: #fff8ea; }
+    .dept-btn[aria-pressed="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+    .dept-count { flex: none; min-width: 1.25rem; padding-inline: .15rem; border-radius: .25rem; text-align: center; color: #53637b; background: #f0f1ed; font-size: .64rem; }
+    .dept-btn[aria-pressed="true"] .dept-count { color: var(--ink); background: var(--accent); }
+    .results-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1rem; }
+    .result-count { padding: .15rem .5rem; border-radius: .35rem; background: #e9edf3; color: #354e73; white-space: nowrap; }
+    .filter-box { margin-block: .9rem; border: 1px solid var(--line); border-radius: .75rem; background: #fffefa; }
+    .filter-summary { display: flex; align-items: center; gap: .55rem; min-height: 2.85rem; padding: .5rem .85rem; list-style: none; cursor: pointer; }
+    .filter-summary::-webkit-details-marker { display: none; }
+    .filter-chevron { margin-inline-start: auto; transition: transform .18s; }
+    .filter-box[open] .filter-chevron { transform: rotate(180deg); }
+    .filter-options { display: grid; gap: .8rem; border-top: 1px solid var(--line); padding: .85rem; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .filter-chip { min-height: 2.25rem; padding: .25rem .65rem; border: 1px solid var(--line); border-radius: .45rem; background: #fff; color: #34445b; font-size: .75rem; font-weight: 700; }
+    .filter-chip:hover { border-color: #ad8a56; }
+    .filter-chip[aria-pressed="true"] { border-color: #cda464; background: #fcf0d9; color: #432d14; }
+    .resource-grid { display: grid; gap: .85rem; }
+    .resource-card {
+      background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: 1rem;
+      display: flex; flex-direction: column; min-width: 0;
+      box-shadow: 0 2px 4px #12274906; transition: box-shadow .18s, border-color .18s;
+    }
+    .resource-card:hover { box-shadow: 0 5px 16px #1227490d; border-color: #cdbd9c; }
+    .resource-code { direction: ltr; unicode-bidi: isolate; color: #425d80; background: #eef2f7; border-radius: .3rem; padding: .2rem .45rem; overflow-wrap: anywhere; }
+    .reference-title-latin { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+    .resource-actions { margin-block-start: auto; padding-block-start: .85rem; }
+    .resource-action { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; border-radius: .55rem; padding-inline: .7rem; font-weight: 800; font-size: .8rem; }
+    .resource-link { flex: 1; background: var(--ink); color: #fff; }
+    .resource-link:hover { background: #204575; }
+    .resource-copy { color: var(--ink); border: 1px solid var(--line); }
+    .resource-copy:hover { background: #f1f3f6; }
+    .resource-unavailable { justify-content: flex-start; background: #f6f4ed; color: #665944; }
+    .catalog :focus-visible, .search-clear:focus-visible { outline: 2px solid #a36316; outline-offset: 2px; }
+    @media (max-width: 639px) {
+      .hero-inner { padding-block: 1.3rem; }
+      .catalog { padding-block-start: 1.125rem; gap: 1rem; }
+      .filter-box { margin-block: .65rem; }
+    }
+    @media (max-width: 359px) {
+      .site-shell { width: calc(100% - 1.25rem); }
+      .department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 640px) {
+      .site-shell { width: min(100% - 3rem, 73rem); }
+      .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dept-btn { padding-inline: .65rem; }
+    }
+    @media (min-width: 800px) {
+      .hero-inner { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+      .hero-figure { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-self: stretch; align-content: center; border-inline-start: 1px solid #ffffff24; padding-inline-start: 1.2rem; }
+      .hero-figure svg { width: min(100%, 20rem); }
+      .hero-legend { display: flex; gap: 1rem; align-items: center; border-top: 1px solid #ffffff24; margin-block-start: .35rem; padding-block-start: .65rem; }
+      .catalog { grid-template-columns: minmax(12rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 3vw, 2.25rem); padding-block-start: 2.25rem; }
+      .department-panel { padding: .85rem; }
+      .department-grid { grid-template-columns: minmax(0, 1fr); }
+      .dept-btn { min-height: 2.6rem; font-size: .82rem; }
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-animate { animation: popIn 0.18s ease-out forwards; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-white">
+
+  <!-- 1. الهيدر -->
+  <header class="masthead">
+    <div class="site-shell">
+      <div class="flex items-center justify-between py-3 gap-3">
+        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+          <div id="collegeLogoTrigger" style="touch-action: manipulation; cursor: pointer; user-select: none;" title="كلية الهندسة - جامعة طبرق"
+            class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden active:scale-95 transition-transform">
+            <svg class="w-full h-full" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <defs>
+                <path id="topArcAr" d="M 30,120 A 90,90 0 1,1 210,120" />
+                <path id="bottomArcEn" d="M 24,120 A 96,96 0 0,0 216,120" />
+                <path id="yearArc" d="M 76,68 A 62,62 0 0,1 164,68" />
+              </defs>
+              <circle cx="120" cy="120" r="115" fill="#FFFFFF" stroke="#C88A2E" stroke-width="6" />
+              <circle cx="120" cy="120" r="82" fill="none" stroke="#0D254C" stroke-width="1.2" stroke-opacity="0.25" />
+              <text fill="#0D254C" font-family="Cairo, sans-serif" font-weight="900" font-size="16.5">
+                <textPath href="#topArcAr" startOffset="50%" text-anchor="middle">كلية الهندسة - جامعة طبرق</textPath>
+              </text>
+              <text fill="#0D254C" font-family="Cairo, sans-serif" font-weight="800" font-size="10.2" letter-spacing="0.6">
+                <textPath href="#bottomArcEn" startOffset="50%" text-anchor="middle">FACULTY OF ENGINEERING - TOBRUK UNIVERSITY</textPath>
+              </text>
+              <g transform="translate(22, 120)" stroke="#C88A2E" stroke-width="1.4" fill="none">
+                <ellipse rx="10" ry="4" /><ellipse rx="10" ry="4" transform="rotate(60)" /><ellipse rx="10" ry="4" transform="rotate(120)" /><circle r="1.8" fill="#C88A2E" />
+              </g>
+              <g transform="translate(218, 120)" stroke="#C88A2E" stroke-width="1.4" fill="none">
+                <ellipse rx="10" ry="4" /><ellipse rx="10" ry="4" transform="rotate(60)" /><ellipse rx="10" ry="4" transform="rotate(120)" /><circle r="1.8" fill="#C88A2E" />
+              </g>
+              <text fill="#0D254C" font-family="JetBrains Mono, monospace" font-weight="800" font-size="12" letter-spacing="2">
+                <textPath href="#yearArc" startOffset="50%" text-anchor="middle">1991</textPath>
+              </text>
+              <g fill="#C88A2E">
+                <rect x="114" y="42" width="12" height="10" rx="1.5" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(22.5 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(45 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(67.5 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(90 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(112.5 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(135 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(157.5 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(180 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(202.5 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(225 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(247.5 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(270 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(292.5 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(315 120 120)" />
+                <rect x="114" y="42" width="12" height="10" rx="1.5" transform="rotate(337.5 120 120)" />
+              </g>
+              <circle cx="120" cy="120" r="71" fill="#C88A2E" />
+              <circle cx="120" cy="120" r="63" fill="#FFFFFF" />
+              <circle cx="120" cy="120" r="60" fill="#0D254C" />
+              <g stroke="#FFFFFF" stroke-width="2.2">
+                <line x1="120" y1="60" x2="120" y2="180" />
+                <line x1="68" y1="90" x2="172" y2="150" />
+                <line x1="68" y1="150" x2="172" y2="90" />
+              </g>
+              <g stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="82" y1="101" x2="114" y2="101" />
+                <polyline points="94,101 100,82 106,101" />
+                <line x1="90" y1="86" x2="110" y2="76" stroke-width="2.5" />
+                <path d="M109,71 Q115,75 111,83 Z" fill="#FFFFFF" />
+                <line x1="88" y1="87" x2="88" y2="101" />
+              </g>
+              <g stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="134,70 146,70 138,83 147,83 131,102 135,88 127,88" />
+                <path d="M126,77 A7,7 0 0,0 134,83" />
+                <line x1="130" y1="80" x2="134" y2="76" />
+              </g>
+              <g stroke="#FFFFFF" stroke-width="1.8" fill="none">
+                <rect x="155" y="106" width="7" height="25" rx="2" />
+                <rect x="165" y="111" width="6" height="20" rx="2" />
+                <circle cx="150" cy="125" r="4" />
+                <line x1="145" y1="131" x2="175" y2="131" />
+                <polyline points="158,106 158,102 168,102 168,111" />
+              </g>
+              <g stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="127,164 134,146 146,152" />
+                <circle cx="134" cy="146" r="2.2" fill="#FFFFFF" />
+                <circle cx="143" cy="161" r="5" />
+                <line x1="149" y1="154" x2="156" y2="154" />
+              </g>
+              <g stroke="#FFFFFF" stroke-width="1.8" fill="none">
+                <rect x="87" y="148" width="8" height="18" />
+                <rect x="97" y="142" width="8" height="24" />
+                <polygon points="107,166 116,166 116,151" />
+              </g>
+              <g stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round">
+                <path d="M66,129 Q83,114 98,129" />
+                <line x1="65" y1="129" x2="99" y2="129" />
+                <polyline points="73,115 79,109 85,115" />
+                <rect x="75" y="115" width="8" height="6" />
+              </g>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-white text-sm sm:text-base font-extrabold">جامعة طبرق</p>
+            <p class="text-slate-300 text-[11px] sm:text-xs font-semibold">كلية الهندسة</p>
+          </div>
+        </div>
+        <p class="masthead-code hidden sm:block font-mono text-[10px]" dir="ltr" lang="en" aria-hidden="true">TOBRUK UNIVERSITY / ENGINEERING</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. شريط المشرف -->
+  <div id="adminControlBar" class="hidden bg-navy-dark text-white border-b-2 border-gold shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-gold-light">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <span>وضع المشرف نشط — م. عبدالرحمن سالم عمران</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnOpenAddModal" type="button" class="px-3.5 py-2 rounded-xl bg-gold hover:bg-gold-light text-navy-dark font-extrabold text-xs transition-colors cursor-pointer">+ إضافة كتاب / مرجع</button>
+        <button id="btnOpenChangePinModal" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-gold-light font-bold text-xs transition-colors cursor-pointer">تغيير كلمة المرور</button>
+        <button id="btnLogoutAdmin" type="button" class="px-3.5 py-2 rounded-xl bg-red-600/85 hover:bg-red-600 text-white font-bold text-xs transition-colors cursor-pointer">إغلاق وضع المشرف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Hero -->
+  <section class="library-hero text-white" aria-labelledby="pageTitle">
+    <div class="site-shell hero-inner">
+      <div class="min-w-0">
+        <p class="hero-kicker mb-3 text-xs font-extrabold">بوابة المراجع الدراسية</p>
+        <h1 id="pageTitle" class="hero-title">المكتبة الرقمية<br /><span>لكلية الهندسة</span></h1>
+        <p class="mt-3 max-w-lg text-sm sm:text-base text-slate-200 leading-relaxed">كتب، شيتات وامتحانات سابقة، مرتّبة حسب القسم والسمستر.</p>
+        <div role="search" aria-label="بحث في المكتبة" class="mt-5 sm:mt-6 max-w-lg">
+          <div class="hero-search relative flex items-center">
+            <svg class="search-icon w-5 h-5" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" /><path stroke-linecap="round" d="m15 15 5 5" /></svg>
+            <label for="searchInput" class="sr-only">ابحث برمز المادة أو اسم المقرر أو المحاضر</label>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="رمز المادة، اسم المقرر أو المحاضر" aria-controls="resourcesGrid" class="text-sm sm:text-base font-semibold placeholder-slate-500" />
+            <button id="btnClearSearch" type="button" aria-label="مسح البحث" class="search-clear hidden">
+              <svg class="w-5 h-5" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <figure class="hero-figure" aria-hidden="true">
+        <svg viewBox="0 0 360 205" width="360" height="205" fill="none" focusable="false">
+          <g stroke="#8da8ce" stroke-width=".8" opacity=".53">
+            <path d="M18 28h324M18 183h324M43 12v181M317 12v181M180 12v181M17 103h326" stroke-dasharray="3 5" />
+            <circle cx="180" cy="103" r="71" stroke-dasharray="3 5" />
+            <path d="M18 22v12m-6-6h12m318-6v12m-6-6h12M18 177v12m-6-6h12m318-6v12m-6-6h12M59 191h242m-242-4v8m242-8v8" />
+          </g>
+          <g stroke-linejoin="round" stroke-width="1.4">
+            <path d="m64 128 114 60 121-63v-13l-121 62-114-60z" fill="#122949" stroke="#8da8ce" />
+            <path d="m64 114 115-58 120 56-121 62zM178 174v14" fill="#17365c" stroke="#8da8ce" />
+            <path d="m72 105 106 55 114-59v-12l-114 58-106-55z" fill="#122949" stroke="#a9bfde" />
+            <path d="m72 92 109-56 111 53-114 58zM178 147v13" fill="#1b3a62" stroke="#a9bfde" />
+            <path d="m80 80 98 53 105-55V65l-105 55-98-53z" fill="#152b47" stroke="#efbf70" />
+            <path d="m80 67 104-54 99 52-105 55zM178 120v13" fill="#203e62" stroke="#efbf70" />
+            <path d="m97 67 87-45 82 43-88 46z" stroke="#efbf70" opacity=".7" />
+            <path d="m126 69 58-30 52 27-57 30zm14 7 57-30m-44 37 57-30m-44 37 57-30m-83 2 52 27m-38-34 53 27m-39-35 53 28" stroke="#a9bfde" stroke-width=".7" opacity=".66" />
+            <path d="m181 57 19 10-20 10-19-10z" stroke="#efbf70" />
+            <path d="m91 80 70 38m38 3 69-36M84 110l76 39m40 1 77-40M78 134l81 43m40 1 86-45" stroke="#a9bfde" opacity=".48" />
+          </g>
+        </svg>
+        <figcaption class="hero-legend text-xs text-slate-200 font-bold">
+          <span>فهرس كلية الهندسة</span><span class="font-mono text-gold-light" dir="ltr" lang="en">FIG. 01</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. المحتوى -->
+  <main class="site-shell catalog flex-1">
+    <section aria-labelledby="departmentsHeading" class="department-panel">
+      <h2 id="departmentsHeading" class="text-base font-extrabold text-navy px-1 mb-2.5">الأقسام العلمية</h2>
+      <div id="departmentsGrid" class="department-grid"></div>
+    </section>
+
+    <section aria-labelledby="resultsHeading">
+      <div class="results-toolbar">
+        <div>
+          <p class="text-[11px] font-extrabold text-gold-dark mb-1">فهرس المكتبة</p>
+          <h2 id="resultsHeading" tabindex="-1" class="text-lg sm:text-2xl leading-tight font-extrabold text-navy">جميع المراجع</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="resultsCount" role="status" class="result-count text-xs font-extrabold"></span>
+          <button id="btnResetFilters" type="button" class="hidden min-h-10 px-2 text-xs font-extrabold text-navy underline underline-offset-4">إعادة ضبط</button>
+        </div>
+      </div>
+
+      <details id="catalogFilters" class="filter-box">
+        <summary class="filter-summary text-sm font-extrabold text-navy">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" viewBox="0 0 24 24" class="text-gold-dark shrink-0" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#fffefa"/><circle cx="15" cy="17" r="2" fill="#fffefa"/></svg>
+          <span>تصفية وترتيب</span>
+          <span id="activeFilterCount" class="result-count text-[11px] hidden"></span>
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="filter-chevron shrink-0" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="filter-options">
+          <fieldset>
+            <legend class="text-xs font-extrabold text-navy mb-1.5">السمستر الدراسي</legend>
+            <div id="semestersBar" class="filter-chips"></div>
+            <p id="semesterHint" class="text-[11px] text-slate-600 mt-1.5"></p>
+          </fieldset>
+          <fieldset>
+            <legend class="text-xs font-extrabold text-navy mb-1.5">نوع المرجع</legend>
+            <div id="typesBar" class="filter-chips"></div>
+          </fieldset>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="sortSelect" class="text-xs font-extrabold text-navy">ترتيب العرض</label>
+            <select id="sortSelect" class="text-xs font-bold text-navy bg-white border border-slate-200 rounded-lg px-3 py-2.5 cursor-pointer">
+              <option value="newest">الأحدث إضافة</option>
+              <option value="oldest">الأقدم</option>
+              <option value="code">حسب رمز المادة</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <p id="resourceNotice" class="hidden text-xs font-semibold text-slate-600 mb-3 leading-relaxed"></p>
+      <div id="resourcesGrid" class="resource-grid"></div>
+
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 px-5 py-8 sm:py-12 text-center">
+        <div class="w-11 h-11 rounded-xl bg-navy-soft text-navy flex items-center justify-center mx-auto mb-3">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+        </div>
+        <h3 class="text-lg font-extrabold text-navy">لا توجد مراجع مطابقة</h3>
+        <p class="text-sm text-slate-600 mt-1.5">جرّب كلمة بحث مختلفة أو غيّر خيارات التصفية.</p>
+        <button id="btnEmptyReset" type="button" class="mt-4 px-4 py-2.5 rounded-lg bg-navy hover:bg-navy-light text-white text-sm font-bold">عرض كل المراجع</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy-dark text-slate-300 border-t border-gold">
+    <div class="site-shell flex flex-wrap justify-between items-center gap-3 py-5">
+      <div class="text-xs leading-relaxed">
+        <p class="font-extrabold text-white">المكتبة الرقمية · كلية الهندسة، جامعة طبرق</p>
+        <p class="mt-1">© 2026 · إعداد وتطوير: م. عبدالرحمن سالم عمران</p>
+      </div>
+      <div id="cloudStatusBadge" class="inline-flex items-center gap-2 text-xs text-slate-300">
+        <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true"></span>
+        <span id="cloudStatusText">جارٍ تحديث الفهرس</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. نافذة دخول المشرف -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-animate bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-navy text-gold flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-navy">بوابة إدارة المكتبة</h3>
+            <p class="text-xs text-slate-500">سجّل دخول المشرف بالبريد وكلمة المرور</p>
+          </div>
+        </div>
+        <button type="button" id="btnClosePinModal" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="pinForm" class="space-y-4">
+        <div>
+          <label for="adminEmailInput" class="block text-xs font-bold text-slate-700 mb-1.5">البريد الإلكتروني</label>
+          <input id="adminEmailInput" type="email" dir="ltr" autocomplete="username" required placeholder="admin@example.com" class="w-full text-left font-mono text-sm font-semibold py-3 px-4 rounded-2xl border-2 border-slate-200 focus:border-gold focus:outline-none bg-slate-50" />
+        </div>
+        <div>
+          <label for="pinInput" class="block text-xs font-bold text-slate-700 mb-1.5">كلمة المرور</label>
+          <input id="pinInput" type="password" dir="ltr" autocomplete="current-password" required placeholder="••••••••" class="w-full text-left font-mono text-base font-bold py-3 px-4 rounded-2xl border-2 border-slate-200 focus:border-gold focus:outline-none bg-slate-50" />
+        </div>
+        <p id="pinErrorText" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl py-2 px-3 text-center">البريد أو كلمة المرور غير صحيحة.</p>
+        <div class="flex items-center gap-2.5 pt-1">
+          <button type="submit" class="flex-1 py-3 rounded-2xl bg-navy hover:bg-navy-light text-white font-extrabold text-sm shadow-md transition-colors cursor-pointer">دخول المشرف</button>
+          <button type="button" id="btnCancelPinModal" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. نافذة إضافة / تعديل مرجع -->
+  <div id="resourceModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="modal-animate bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between border-b-2 border-gold shrink-0">
+        <div>
+          <h3 id="resourceModalTitle" class="text-base sm:text-lg font-extrabold">+ إضافة كتاب / مرجع جديد</h3>
+          <p class="text-xs text-gold-light">يتم النشر لحظياً لجميع الطلبة عبر السحابة</p>
+        </div>
+        <button type="button" id="btnCloseResourceModal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="resourceForm" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <div class="flex items-center justify-between mb-1">
+              <span class="block text-xs font-bold text-slate-700">الأقسام الهندسية * (يمكن اختيار أكثر من قسم للمرجع المشترك)</span>
+              <button type="button" id="btnToggleAllDepts" class="text-[11px] font-bold text-navy underline">تحديد الكل</button>
+            </div>
+            <div id="fieldDepartments" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+          </div>
+          <div>
+            <label for="fieldSemester" class="block text-xs font-bold text-slate-700 mb-1">السمستر الدراسي *</label>
+            <select id="fieldSemester" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-gold focus:outline-none bg-slate-50">
+              <option value="1">السمستر 1</option><option value="2">السمستر 2</option><option value="3">السمستر 3</option>
+              <option value="4">السمستر 4</option><option value="5">السمستر 5</option><option value="6">السمستر 6</option>
+              <option value="7">السمستر 7</option><option value="8">السمستر 8</option><option value="9">السمستر 9</option>
+              <option value="10">السمستر 10 (مشروع التخرج)</option>
+            </select>
+          </div>
+          <div>
+            <label for="fieldType" class="block text-xs font-bold text-slate-700 mb-1">نوع المرجع *</label>
+            <select id="fieldType" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-gold focus:outline-none bg-slate-50">
+              <option value="كتاب منهجي">كتاب منهجي</option>
+              <option value="شيت / محاضرات">شيت / محاضرات</option>
+              <option value="امتحانات سابقة">امتحانات سابقة</option>
+              <option value="معامل وتقارير">معامل وتقارير</option>
+            </select>
+          </div>
+          <div>
+            <label for="fieldCourseCode" class="block text-xs font-bold text-slate-700 mb-1">رمز المقرر (Course Code) *</label>
+            <input id="fieldCourseCode" type="text" required placeholder="مثال: ME204 أو GS101" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono uppercase text-slate-800 focus:border-gold focus:outline-none bg-slate-50" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="fieldCourseName" class="block text-xs font-bold text-slate-700 mb-1">اسم المادة / عنوان المرجع *</label>
+            <input id="fieldCourseName" type="text" required placeholder="مثال: الديناميكا الحرارية 1 — كتاب Yunus Cengel" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-gold focus:outline-none bg-slate-50" />
+          </div>
+          <div>
+            <label for="fieldAuthor" class="block text-xs font-bold text-slate-700 mb-1">اسم المؤلف / أستاذ المادة (اختياري)</label>
+            <input id="fieldAuthor" type="text" placeholder="مثال: د. سالم مفتاح" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-gold focus:outline-none bg-slate-50" />
+          </div>
+          <div>
+            <label for="fieldUrl" class="block text-xs font-bold text-slate-700 mb-1">رابط Google Drive أو الرابط المباشر *</label>
+            <input id="fieldUrl" type="url" required dir="ltr" placeholder="https://drive.google.com/..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono text-left text-slate-800 focus:border-gold focus:outline-none bg-slate-50" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="fieldNotes" class="block text-xs font-bold text-slate-700 mb-1">ملاحظات إضافية للطلبة (اختياري)</label>
+            <textarea id="fieldNotes" rows="2" placeholder="مثال: نسخة PDF واضحة تشمل الشرح والمسائل المحلولة..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:border-gold focus:outline-none bg-slate-50"></textarea>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+          <button type="button" id="btnCancelResourceModal" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors cursor-pointer">إلغاء</button>
+          <button id="btnSaveResource" type="submit" class="px-6 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-extrabold text-sm shadow-md transition-colors cursor-pointer">حفظ ونشر المرجع</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. نافذة تأكيد الحذف -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-animate bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+      </div>
+      <h4 class="text-lg font-extrabold text-navy">تأكيد حذف المرجع</h4>
+      <p id="deleteModalText" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">هل أنت متأكد من حذف هذا المرجع نهائياً؟</p>
+      <div class="flex items-center gap-2.5 mt-5">
+        <button id="btnConfirmDelete" type="button" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-colors cursor-pointer">نعم، احذف</button>
+        <button id="btnCancelDelete" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors cursor-pointer">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. الإشعارات -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 right-5 sm:right-auto sm:w-96 z-[70] pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- الربط مع Firebase (Auth + Firestore) -->
+  <script type="module">
+    try {
+      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+      const { getAuth, signInWithEmailAndPassword, signOut, updatePassword } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+      const { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+
+      const app = initializeApp({
+        apiKey: "AIzaSyA8uXcT5FNTImV3u9r08u-mlMIAzzGg70A",
+        authDomain: "tobruk-library.firebaseapp.com",
+        projectId: "tobruk-library",
+        storageBucket: "tobruk-library.firebasestorage.app",
+        messagingSenderId: "956515973695",
+        appId: "1:956515973695:web:c5d23778bcd5f4c4fc568a",
+        measurementId: "G-0695YBM1N4"
+      });
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const COL = 'resources';
+
+      window.LibraryCloud = {
+        async signIn(email, password) {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          return { email: cred.user.email };
+        },
+        signOut() { return signOut(auth); },
+        changePassword(newPassword) { return updatePassword(auth.currentUser, newPassword); },
+        async list() {
+          const snap = await getDocs(collection(db, COL));
+          return snap.docs.map(function (d) { return Object.assign({}, d.data(), { id: d.id }); });
+        },
+        save(r) { return setDoc(doc(db, COL, r.id), r); },
+        remove(id) { return deleteDoc(doc(db, COL, id)); }
+      };
+    } catch (err) {
+      console.error('Firebase init failed:', err);
+    } finally {
+      window.dispatchEvent(new Event('librarycloud-ready'));
+    }
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // الربط السحابي (اختياري): عرّف window.LibraryCloud قبل هذا السكربت بهذا الشكل:
+      // {
+      //   signIn(email, password) -> Promise<{email}>   // تسجيل دخول المشرف
+      //   signOut() -> Promise
+      //   changePassword(newPassword) -> Promise
+      //   list() -> Promise<Array>                      // قراءة كل المراجع
+      //   save(resource) -> Promise                     // إضافة/تعديل (حسب resource.id)
+      //   remove(id) -> Promise
+      // }
+      // بدونه تعمل المكتبة محلياً بالمراجع التمهيدية فقط ولا يمكن دخول المشرف.
+      // =====================================================================
+
+      // ---------- أ. البيانات الأساسية ----------
+      const DEPARTMENTS = [
+        { id: 'all', name: 'جميع الأقسام', short: 'كل الأقسام' },
+        { id: 'general', name: 'القسم العام (العلوم الأساسية)', short: 'القسم العام' },
+        { id: 'mechanical', name: 'الهندسة الميكانيكية', short: 'الميكانيكية' },
+        { id: 'mechatronics', name: 'هندسة الميكاترونكس', short: 'الميكاترونكس' },
+        { id: 'electrical', name: 'الهندسة الكهربائية والإلكترونية', short: 'الكهربائية' },
+        { id: 'civil', name: 'الهندسة المدنية', short: 'المدنية' },
+        { id: 'architectural', name: 'الهندسة المعمارية', short: 'المعمارية' },
+        { id: 'petroleum', name: 'الهندسة النفطية', short: 'النفطية' },
+        { id: 'chemical', name: 'الهندسة الكيميائية', short: 'الكيميائية' }
+      ];
+
+      const SEMESTERS = [
+        { id: 'all', label: 'الكل' },
+        { id: '1', label: 'السمستر 1' }, { id: '2', label: 'السمستر 2' }, { id: '3', label: 'السمستر 3' },
+        { id: '4', label: 'السمستر 4' }, { id: '5', label: 'السمستر 5' }, { id: '6', label: 'السمستر 6' },
+        { id: '7', label: 'السمستر 7' }, { id: '8', label: 'السمستر 8' }, { id: '9', label: 'السمستر 9' },
+        { id: '10', label: 'السمستر 10 (مشروع التخرج)' }
+      ];
+
+      function semesterRangeFor(deptId) {
+        if (deptId === 'general') return ['1', '2'];
+        if (deptId === 'all') return ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+        return ['3', '4', '5', '6', '7', '8', '9', '10'];
+      }
+
+      const REF_TYPES = [
+        { id: 'all', label: 'الكل' },
+        { id: 'كتاب منهجي', label: 'كتاب منهجي' },
+        { id: 'شيت / محاضرات', label: 'شيت / محاضرات' },
+        { id: 'امتحانات سابقة', label: 'امتحانات سابقة' },
+        { id: 'معامل وتقارير', label: 'معامل وتقارير' }
+      ];
+
+      const STARTER_RESOURCES = [
+        { id: 'starter-1', department: 'general', semester: '1', refType: 'كتاب منهجي', courseCode: 'GS101', courseName: 'التفاضل والتكامل 1 — Calculus (James Stewart)', author: 'James Stewart • قسم العلوم الأساسية', url: '', notes: 'الكتاب المنهجي المعتمد لمقرر رياضة 1 لطلبة القسم العام شامل النهايات والتفاضل.', createdAt: 1730000001000 },
+        { id: 'starter-2', department: 'general', semester: '2', refType: 'شيت / محاضرات', courseCode: 'GS104', courseName: 'الفيزياء العامة 2 (الكهرباء والمغناطيسية)', author: 'د. عبدالحميد البرعصي', url: '', notes: 'شيتات ومحاضرات محلولة حول قانون كولوم وجاوس والمكثفات والمجالات المغناطيسية.', createdAt: 1730000002000 },
+        { id: 'starter-3', department: 'electrical', semester: '3', refType: 'كتاب منهجي', courseCode: 'EE201', courseName: 'تحليل الدوائر الكهربائية 1 (Alexander & Sadiku)', author: 'Charles K. Alexander • د. طارق المنفي', url: '', notes: 'المرجع الأساسي لتحليل دوائر التيار المستمر ونظريات ثيفينين ونورتون.', createdAt: 1730000003000 },
+        { id: 'starter-4', department: 'mechanical', semester: '4', refType: 'كتاب منهجي', courseCode: 'ME201', courseName: 'الديناميكا الحرارية 1 (Thermodynamics - Yunus Cengel)', author: 'Yunus A. Cengel • د. إبراهيم الشلماني', url: '', notes: 'مرجع خصائص المواد النقية والقانون الأول والثاني للديناميكا الحرارية مع الجداول.', createdAt: 1730000004000 },
+        { id: 'starter-5', department: 'mechatronics', semester: '5', refType: 'معامل وتقارير', courseCode: 'MT302', courseName: 'المتحكمات الدقيقة والأنظمة المدمجة', author: 'م. عبدالرحمن سالم عمران', url: '', notes: 'دليل التجارب العملية لبرمجة المتحكمات الدقيقة وربط الحساسات والمحركات.', createdAt: 1730000005000 },
+        { id: 'starter-6', department: 'civil', semester: '4', refType: 'شيت / محاضرات', courseCode: 'CE204', courseName: 'ميكانيكا المواد ومقاومة المنشآت', author: 'د. عادل الفاخري', url: '', notes: 'محاضرات وتمارين محلولة في الإجهادات ومخططات القص والعزم للكمرات.', createdAt: 1730000006000 },
+        { id: 'starter-7', department: 'architectural', semester: '3', refType: 'شيت / محاضرات', courseCode: 'AR201', courseName: 'أسس التصميم المعماري والإظهار الهندسي', author: 'د. منى العوامي', url: '', notes: 'مذكرة التكوين المعماري والنسب والتشكيل الفراغي وتخطيط المساقط والواجهات.', createdAt: 1730000007000 },
+        { id: 'starter-8', department: 'petroleum', semester: '6', refType: 'امتحانات سابقة', courseCode: 'PE304', courseName: 'هندسة المكامن النفطية (Reservoir Engineering)', author: 'د. فرج القطعاني', url: '', notes: 'تجميعية امتحانات السنوات السابقة مع الحلول النموذجية لحسابات الاحتياطي النفطي.', createdAt: 1730000008000 },
+        { id: 'starter-9', department: 'chemical', semester: '5', refType: 'كتاب منهجي', courseCode: 'CH301', courseName: 'مبادئ العمليات الكيميائية (Felder & Rousseau)', author: 'Richard M. Felder • د. خالد الزوي', url: '', notes: 'المرجع الرئيسي لموازنة الكتلة والطاقة في الوحدات الصناعية والمفاعلات الكيميائية.', createdAt: 1730000009000 }
+      ];
+
+      // ---------- ب. الحالة ----------
+      const state = {
+        resources: STARTER_RESOURCES.slice(),
+        cloudConnected: false,
+        cloudApi: null,
+        selectedDept: 'all',
+        selectedSemester: 'all',
+        selectedType: 'all',
+        searchQuery: '',
+        sortBy: 'newest',
+        isAdmin: false,
+        adminEmail: null,
+        editingId: null,
+        deletingId: null
+      };
+
+      const $ = function (id) { return document.getElementById(id); };
+
+      // ---------- ج. دوال مساعدة ----------
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function cloudErrorHint(err) {
+        const c = err && err.code ? String(err.code) : '';
+        if (c === 'permission-denied') return 'الصلاحيات مرفوضة: تأكد أن Firestore Rules تسمح لإيميل المشرف الحالي بالكتابة (' + (state.adminEmail || 'غير مسجّل') + ').';
+        if (c === 'unauthenticated') return 'انتهت الجلسة، سجّل دخول المشرف من جديد.';
+        if (c === 'unavailable' || c === 'deadline-exceeded') return 'تعذر الاتصال بالسحابة، تحقق من الإنترنت.';
+        return 'خطأ غير متوقع' + (c ? ' (' + c + ')' : '') + '، افتح الكونسول (F12) لمعرفة التفاصيل.';
+      }
+
+      function getResourceUrl(value) {
+        const raw = String(value || '').trim();
+        if (!/^https?:\/\//i.test(raw)) return '';
+        try {
+          const url = new URL(raw);
+          const path = url.pathname.replace(/\/+$/, '');
+          if (url.username || url.password) return '';
+          if (url.hostname === 'drive.google.com' && /^(?:\/drive(?:\/u\/\d+)?(?:\/(?:my-drive|home|shared-with-me|recent))?)?$/i.test(path)) return '';
+          return url.href;
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function normalizeAr(str) {
+        return String(str || '').toLowerCase()
+          .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+          .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+      }
+
+      function formatReferenceTitle(value) {
+        return String(value || '').split(/(\([^()]*\))/g).map(function (part, index) {
+          const text = escapeHtml(part);
+          return index % 2 && /[A-Za-z]/.test(part) && !/\p{Script=Arabic}/u.test(part)
+            ? '<bdi dir="ltr" class="reference-title-latin">' + text + '</bdi>'
+            : text;
+        }).join('');
+      }
+
+      function showToast(message, type) {
+        const container = $('toastContainer');
+        if (!container) return;
+        const colors = {
+          success: 'bg-emerald-700 text-white border-emerald-500',
+          error: 'bg-red-700 text-white border-red-500',
+          info: 'bg-navy text-white border-gold'
+        };
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto rounded-2xl border px-4 py-3 shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 ' + (colors[type] || colors.info);
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(6px)';
+          setTimeout(function () { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 280);
+        }, 3400);
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast('تم نسخ رابط المرجع بنجاح!', 'success'); },
+            function () { showToast('تعذر نسخ الرابط تلقائياً.', 'error'); }
+          );
+          return;
+        }
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand('copy'); showToast('تم نسخ رابط المرجع بنجاح!', 'success'); }
+        catch (err) { showToast('تعذر نسخ الرابط تلقائياً.', 'error'); }
+        document.body.removeChild(tmp);
+      }
+
+      function updateCloudBadge(mode, text) {
+        const dot = $('cloudStatusDot');
+        const label = $('cloudStatusText');
+        if (!dot || !label) return;
+        label.textContent = text;
+        const color = mode === 'connected' ? 'bg-emerald-400' : mode === 'error' ? 'bg-red-500' : mode === 'local' ? 'bg-slate-400' : 'bg-amber-400';
+        dot.className = 'w-2 h-2 rounded-full shrink-0 ' + color;
+      }
+
+      function deptsOf(r) { return Array.isArray(r.departments) ? r.departments : [r.department]; }
+      function deptName(id) { const d = DEPARTMENTS.find(function (x) { return x.id === id; }); return d ? d.short : id; }
+
+      // ---------- د. التصفية والعرض ----------
+      function matchesNonDept(r) {
+        if (state.selectedSemester !== 'all' && String(r.semester) !== state.selectedSemester) return false;
+        if (state.selectedType !== 'all' && r.refType !== state.selectedType) return false;
+        const q = normalizeAr(state.searchQuery).trim();
+        if (q) {
+          const hay = normalizeAr([r.courseCode, r.courseName, r.author, r.notes].join(' '));
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }
+
+      function filteredResources() {
+        const list = state.resources.filter(function (r) {
+          if (state.selectedDept !== 'all' && deptsOf(r).indexOf(state.selectedDept) === -1) return false;
+          return matchesNonDept(r);
+        });
+        list.sort(function (a, b) {
+          if (state.sortBy === 'oldest') return (a.createdAt || 0) - (b.createdAt || 0);
+          if (state.sortBy === 'code') return String(a.courseCode).localeCompare(String(b.courseCode));
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+        return list;
+      }
+
+      function renderDepartments() {
+        $('departmentsGrid').innerHTML = DEPARTMENTS.map(function (d) {
+          const count = state.resources.filter(function (r) { return d.id === 'all' || deptsOf(r).indexOf(d.id) !== -1; }).length;
+          return '<button type="button" class="dept-btn" data-dept="' + d.id + '" aria-pressed="' + (state.selectedDept === d.id) + '" title="' + escapeHtml(d.name) + '">' +
+            '<span class="truncate">' + escapeHtml(d.short) + '</span><span class="dept-count">' + count + '</span></button>';
+        }).join('');
+      }
+
+      function renderChips() {
+        const range = semesterRangeFor(state.selectedDept);
+        $('semestersBar').innerHTML = SEMESTERS.filter(function (s) { return s.id === 'all' || range.indexOf(s.id) !== -1; }).map(function (s) {
+          return '<button type="button" class="filter-chip" data-sem="' + s.id + '" aria-pressed="' + (state.selectedSemester === s.id) + '">' + escapeHtml(s.label) + '</button>';
+        }).join('');
+        $('typesBar').innerHTML = REF_TYPES.map(function (t) {
+          return '<button type="button" class="filter-chip" data-type="' + escapeHtml(t.id) + '" aria-pressed="' + (state.selectedType === t.id) + '">' + escapeHtml(t.label) + '</button>';
+        }).join('');
+        $('semesterHint').textContent = state.selectedDept === 'general' ? 'القسم العام يضم السمسترين 1 و2 فقط.' : (state.selectedDept === 'all' ? '' : 'أقسام التخصص تبدأ من السمستر 3.');
+      }
+
+      function cardHtml(r) {
+        const url = getResourceUrl(r.url);
+        const action = url
+          ? '<a class="resource-action resource-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">فتح المرجع</a>' +
+            '<button type="button" class="resource-action resource-copy" data-copy="' + r.id + '">نسخ الرابط</button>'
+          : '<span class="resource-action resource-unavailable flex-1">الرابط غير متاح بعد</span>';
+        const admin = state.isAdmin
+          ? '<div class="flex gap-2 mt-2"><button type="button" data-edit="' + r.id + '" class="resource-action resource-copy flex-1">تعديل</button>' +
+            '<button type="button" data-del="' + r.id + '" class="resource-action flex-1 text-red-700 border border-red-200 hover:bg-red-50">حذف</button></div>'
+          : '';
+        const depts = deptsOf(r).map(deptName).join('، ');
+        return '<article class="resource-card">' +
+          '<div class="flex flex-wrap items-center gap-1.5 mb-2">' +
+            '<span class="resource-code font-mono text-[11px] font-bold">' + escapeHtml(r.courseCode) + '</span>' +
+            '<span class="text-[11px] font-bold text-gold-dark">' + escapeHtml(r.refType) + '</span>' +
+            '<span class="text-[11px] font-semibold text-slate-500 me-auto">سمستر ' + escapeHtml(r.semester) + '</span></div>' +
+          '<h3 class="text-sm sm:text-base font-extrabold text-navy leading-snug">' + formatReferenceTitle(r.courseName) + '</h3>' +
+          '<p class="text-[11px] font-bold text-slate-500 mt-1">' + escapeHtml(depts) + '</p>' +
+          (r.author ? '<p class="text-xs font-semibold text-slate-600 mt-1">' + escapeHtml(r.author) + '</p>' : '') +
+          (r.notes ? '<p class="text-xs text-slate-600 mt-2 leading-relaxed">' + escapeHtml(r.notes) + '</p>' : '') +
+          '<div class="resource-actions"><div class="flex gap-2">' + action + '</div>' + admin + '</div></article>';
+      }
+
+      function renderResources() {
+        const list = filteredResources();
+        $('resourcesGrid').innerHTML = list.map(cardHtml).join('');
+        $('emptyState').classList.toggle('hidden', list.length > 0);
+        $('resultsCount').textContent = list.length + ' مرجع';
+        const dept = DEPARTMENTS.find(function (d) { return d.id === state.selectedDept; });
+        $('resultsHeading').textContent = state.selectedDept === 'all' ? 'جميع المراجع' : dept.name;
+        const active = (state.selectedDept !== 'all') + (state.selectedSemester !== 'all') + (state.selectedType !== 'all') + (state.searchQuery.trim() !== '') + (state.sortBy !== 'newest');
+        $('btnResetFilters').classList.toggle('hidden', active === 0);
+        const fc = (state.selectedSemester !== 'all') + (state.selectedType !== 'all');
+        $('activeFilterCount').textContent = fc;
+        $('activeFilterCount').classList.toggle('hidden', fc === 0);
+        $('btnClearSearch').classList.toggle('hidden', !state.searchQuery);
+      }
+
+      function render() { renderDepartments(); renderChips(); renderResources(); }
+
+      function resetFilters() {
+        state.selectedDept = 'all'; state.selectedSemester = 'all'; state.selectedType = 'all';
+        state.searchQuery = ''; state.sortBy = 'newest';
+        $('searchInput').value = ''; $('sortSelect').value = 'newest';
+        render();
+      }
+
+      // ---------- هـ. أحداث التصفية ----------
+      $('departmentsGrid').addEventListener('click', function (e) {
+        const b = e.target.closest('[data-dept]'); if (!b) return;
+        state.selectedDept = b.dataset.dept;
+        if (semesterRangeFor(state.selectedDept).indexOf(state.selectedSemester) === -1) state.selectedSemester = 'all';
+        render();
+      });
+      $('semestersBar').addEventListener('click', function (e) {
+        const b = e.target.closest('[data-sem]'); if (!b) return;
+        state.selectedSemester = b.dataset.sem; render();
+      });
+      $('typesBar').addEventListener('click', function (e) {
+        const b = e.target.closest('[data-type]'); if (!b) return;
+        state.selectedType = b.dataset.type; render();
+      });
+      $('sortSelect').addEventListener('change', function (e) { state.sortBy = e.target.value; renderResources(); });
+      $('searchInput').addEventListener('input', function (e) { state.searchQuery = e.target.value; renderResources(); });
+      $('btnClearSearch').addEventListener('click', function () { state.searchQuery = ''; $('searchInput').value = ''; $('searchInput').focus(); renderResources(); });
+      $('btnResetFilters').addEventListener('click', resetFilters);
+      $('btnEmptyReset').addEventListener('click', resetFilters);
+
+      $('resourcesGrid').addEventListener('click', function (e) {
+        const copy = e.target.closest('[data-copy]');
+        const edit = e.target.closest('[data-edit]');
+        const del = e.target.closest('[data-del]');
+        if (copy) {
+          const r = state.resources.find(function (x) { return x.id === copy.dataset.copy; });
+          if (r) copyToClipboard(getResourceUrl(r.url));
+        } else if (edit && state.isAdmin) openResourceModal(edit.dataset.edit);
+        else if (del && state.isAdmin) openDeleteModal(del.dataset.del);
+      });
+
+      // ---------- و. النوافذ ----------
+      function show(id) { $(id).classList.remove('hidden'); }
+      function hide(id) { $(id).classList.add('hidden'); }
+
+      // بوابة المشرف: 5 نقرات سريعة على الشعار
+      let logoClicks = 0, logoTimer = null;
+      $('collegeLogoTrigger').addEventListener('click', function () {
+        logoClicks++;
+        clearTimeout(logoTimer);
+        logoTimer = setTimeout(function () { logoClicks = 0; }, 1500);
+        if (logoClicks >= 5) {
+          logoClicks = 0;
+          if (state.isAdmin) return;
+          $('pinErrorText').classList.add('hidden');
+          show('pinModal');
+          $('adminEmailInput').focus();
+        }
+      });
+      ['btnClosePinModal', 'btnCancelPinModal'].forEach(function (id) { $(id).addEventListener('click', function () { hide('pinModal'); }); });
+
+      function setAdmin(on, email) {
+        state.isAdmin = on;
+        state.adminEmail = on ? email : null;
+        $('adminControlBar').classList.toggle('hidden', !on);
+        renderResources();
+      }
+
+      $('pinForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!state.cloudApi || !state.cloudApi.signIn) {
+          showToast('الربط السحابي غير مُعدّ، لا يمكن دخول المشرف.', 'error');
+          return;
+        }
+        try {
+          const user = await state.cloudApi.signIn($('adminEmailInput').value.trim(), $('pinInput').value);
+          $('pinInput').value = '';
+          hide('pinModal');
+          setAdmin(true, (user && user.email) || $('adminEmailInput').value.trim());
+          showToast('تم تفعيل وضع المشرف.', 'success');
+        } catch (err) {
+          console.error(err);
+          $('pinErrorText').classList.remove('hidden');
+        }
+      });
+
+      $('btnLogoutAdmin').addEventListener('click', async function () {
+        try { if (state.cloudApi && state.cloudApi.signOut) await state.cloudApi.signOut(); } catch (e) { console.error(e); }
+        setAdmin(false);
+        showToast('تم إغلاق وضع المشرف.', 'info');
+      });
+
+      $('btnOpenChangePinModal').addEventListener('click', async function () {
+        if (!state.cloudApi || !state.cloudApi.changePassword) { showToast('تغيير كلمة المرور غير متاح.', 'error'); return; }
+        const p = window.prompt('أدخل كلمة المرور الجديدة (6 أحرف على الأقل):');
+        if (!p) return;
+        if (p.length < 6) { showToast('كلمة المرور قصيرة جداً.', 'error'); return; }
+        try { await state.cloudApi.changePassword(p); showToast('تم تغيير كلمة المرور.', 'success'); }
+        catch (err) { console.error(err); showToast(cloudErrorHint(err), 'error'); }
+      });
+
+      // نافذة المرجع
+      function buildDeptCheckboxes(selected) {
+        $('fieldDepartments').innerHTML = DEPARTMENTS.filter(function (d) { return d.id !== 'all'; }).map(function (d) {
+          return '<label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 cursor-pointer">' +
+            '<input type="checkbox" name="dept" value="' + d.id + '"' + (selected.indexOf(d.id) !== -1 ? ' checked' : '') + ' /> ' + escapeHtml(d.name) + '</label>';
+        }).join('');
+      }
+
+      function openResourceModal(id) {
+        state.editingId = id || null;
+        const r = id ? state.resources.find(function (x) { return x.id === id; }) : null;
+        $('resourceModalTitle').textContent = r ? 'تعديل المرجع' : '+ إضافة كتاب / مرجع جديد';
+        buildDeptCheckboxes(r ? deptsOf(r) : (state.selectedDept !== 'all' ? [state.selectedDept] : []));
+        $('fieldSemester').value = r ? String(r.semester) : '3';
+        $('fieldType').value = r ? r.refType : 'كتاب منهجي';
+        $('fieldCourseCode').value = r ? r.courseCode : '';
+        $('fieldCourseName').value = r ? r.courseName : '';
+        $('fieldAuthor').value = r ? (r.author || '') : '';
+        $('fieldUrl').value = r ? (r.url || '') : '';
+        $('fieldNotes').value = r ? (r.notes || '') : '';
+        show('resourceModal');
+      }
+      function closeResourceModal() { hide('resourceModal'); state.editingId = null; }
+
+      $('btnOpenAddModal').addEventListener('click', function () { openResourceModal(null); });
+      ['btnCloseResourceModal', 'btnCancelResourceModal'].forEach(function (id) { $(id).addEventListener('click', closeResourceModal); });
+      $('btnToggleAllDepts').addEventListener('click', function () {
+        const boxes = $('fieldDepartments').querySelectorAll('input[name="dept"]');
+        const all = Array.prototype.every.call(boxes, function (b) { return b.checked; });
+        boxes.forEach(function (b) { b.checked = !all; });
+      });
+
+      $('resourceForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const departments = Array.prototype.map.call($('fieldDepartments').querySelectorAll('input[name="dept"]:checked'), function (b) { return b.value; });
+        if (!departments.length) { showToast('اختر قسماً واحداً على الأقل.', 'error'); return; }
+        const url = getResourceUrl($('fieldUrl').value);
+        if (!url) { showToast('الرابط غير صالح. استخدم رابط ملف أو مجلد مباشر.', 'error'); return; }
+        const existing = state.editingId ? state.resources.find(function (x) { return x.id === state.editingId; }) : null;
+        const resource = {
+          id: existing ? existing.id : 'res-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          departments: departments,
+          department: departments[0],
+          semester: $('fieldSemester').value,
+          refType: $('fieldType').value,
+          courseCode: $('fieldCourseCode').value.trim().toUpperCase(),
+          courseName: $('fieldCourseName').value.trim(),
+          author: $('fieldAuthor').value.trim(),
+          url: url,
+          notes: $('fieldNotes').value.trim(),
+          createdAt: existing ? existing.createdAt : Date.now()
+        };
+        $('btnSaveResource').disabled = true;
+        try {
+          if (state.cloudApi && state.cloudApi.save) await state.cloudApi.save(resource);
+          const i = state.resources.findIndex(function (x) { return x.id === resource.id; });
+          if (i === -1) state.resources.push(resource); else state.resources[i] = resource;
+          closeResourceModal();
+          render();
+          showToast(existing ? 'تم تحديث المرجع.' : 'تم نشر المرجع.', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast(cloudErrorHint(err), 'error');
+        } finally {
+          $('btnSaveResource').disabled = false;
+        }
+      });
+
+      // نافذة الحذف
+      function openDeleteModal(id) {
+        const r = state.resources.find(function (x) { return x.id === id; });
+        if (!r) return;
+        state.deletingId = id;
+        $('deleteModalText').textContent = 'هل أنت متأكد من حذف «' + r.courseName + '» نهائياً؟';
+        show('deleteModal');
+      }
+      $('btnCancelDelete').addEventListener('click', function () { hide('deleteModal'); state.deletingId = null; });
+      $('btnConfirmDelete').addEventListener('click', async function () {
+        const id = state.deletingId; if (!id) return;
+        try {
+          if (String(id).indexOf('starter-') === 0) {
+            // مرجع تمهيدي مدمج في الكود: نخفيه عبر سجل في السحابة يحمل نفس المعرّف
+            if (state.cloudApi && state.cloudApi.save) await state.cloudApi.save({ id: id, hidden: true, createdAt: 0 });
+          } else if (state.cloudApi && state.cloudApi.remove) {
+            await state.cloudApi.remove(id);
+          }
+          state.resources = state.resources.filter(function (x) { return x.id !== id; });
+          hide('deleteModal'); state.deletingId = null;
+          render();
+          showToast('تم حذف المرجع.', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast(cloudErrorHint(err), 'error');
+        }
+      });
+
+      // إغلاق النوافذ بـ Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        hide('pinModal'); hide('deleteModal'); closeResourceModal();
+      });
+
+      // ---------- ز. التحميل السحابي ----------
+      async function loadCloud() {
+        if (!window.LibraryCloud) {
+          await new Promise(function (resolve) {
+            window.addEventListener('librarycloud-ready', resolve, { once: true });
+            setTimeout(resolve, 8000);
+          });
+        }
+        state.cloudApi = window.LibraryCloud || null;
+        if (!state.cloudApi || !state.cloudApi.list) {
+          updateCloudBadge('local', 'وضع محلي — المراجع التمهيدية فقط');
+          return;
+        }
+        try {
+          const remote = await state.cloudApi.list();
+          const ids = {};
+          remote.forEach(function (r) { ids[r.id] = true; });
+          state.resources = STARTER_RESOURCES.filter(function (s) { return !ids[s.id]; }).concat(remote.filter(function (r) { return !r.hidden; }));
+          state.cloudConnected = true;
+          updateCloudBadge('connected', 'متصل بالسحابة');
+          render();
+        } catch (err) {
+          console.error(err);
+          updateCloudBadge('error', 'تعذر الاتصال بالسحابة');
+          showToast(cloudErrorHint(err), 'error');
+        }
+      }
+
+      render();
+      loadCloud();
+    })();
+  </script>
+</body>
+</html>
